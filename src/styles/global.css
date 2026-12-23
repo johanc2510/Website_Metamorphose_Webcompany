@@ -1,0 +1,467 @@
+/* ==========================================================================
+   Metamorphose Webcompany — sistema visual
+   ========================================================================== */
+
+:root {
+  /* Marca */
+  --ink: #050b23;
+  --ink-2: #0a1433;
+  --ink-3: #111d45;
+  --neon: #00ffd3;
+  --neon-deep: #00a88b; /* neon com contraste suficiente sobre fundos claros */
+  --blue: #1f5bd8;
+
+  /* Superfícies e texto */
+  --paper: #eef2f8;
+  --paper-2: #ffffff;
+  --text-on-dark: #e8ecf7;
+  --muted-on-dark: #9aa6c6;
+  --text-on-light: #0a1433;
+  --muted-on-light: #4a5677;
+  --line-dark: rgb(154 166 198 / 0.16);
+  --line-light: rgb(10 20 51 / 0.12);
+
+  /* Tipografia */
+  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 2rem);
+  --step-3: clamp(1.85rem, 1.5rem + 1.6vw, 2.9rem);
+  --step-4: clamp(2.3rem, 1.7rem + 2.8vw, 4.2rem);
+  --step-5: clamp(2.8rem, 1.8rem + 4.6vw, 5.8rem);
+
+  /* Espaço e forma */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --section: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --max: 1240px;
+  --radius: 4px;
+  --radius-lg: 14px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 600ms;
+
+  color-scheme: dark;
+}
+
+@font-face {
+  font-family: 'Rajdhani Fallback';
+  src: local('Arial');
+  size-adjust: 88%;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text-on-dark);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--step-5); }
+h2 { font-size: var(--step-4); }
+h3 { font-size: var(--step-2); line-height: 1.1; }
+h4 { font-size: var(--step-1); line-height: 1.15; }
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--neon);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.light :focus-visible {
+  outline-color: var(--blue);
+}
+
+/* --------------------------------------------------------------------------
+   Utilitários
+   -------------------------------------------------------------------------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--neon);
+  color: var(--ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+  position: relative;
+}
+
+.light {
+  background: var(--paper);
+  color: var(--text-on-light);
+  color-scheme: light;
+}
+
+.light .muted { color: var(--muted-on-light); }
+.muted { color: var(--muted-on-dark); }
+
+.accent { color: var(--neon); }
+.light .accent { color: var(--neon-deep); }
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.55;
+  max-width: 40ch;
+}
+
+.prose-width { max-width: 62ch; }
+
+/* Rótulo técnico: "01 — Serviços" */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--neon);
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.light .eyebrow { color: var(--neon-deep); }
+
+.section-head {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+@media (min-width: 900px) {
+  .section-head--split {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Botões
+   -------------------------------------------------------------------------- */
+.btn {
+  --btn-bg: var(--neon);
+  --btn-fg: var(--ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.1rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--btn-bg);
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 250ms ease, border-color 250ms ease, background-color 250ms ease;
+}
+
+.btn svg {
+  width: 1.1em;
+  height: 1.1em;
+  transition: transform 300ms var(--ease-out);
+}
+
+.btn:hover svg { transform: translateX(3px); }
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--text-on-dark);
+  border-color: var(--line-dark);
+  border-color: rgb(232 236 247 / 0.28);
+}
+
+.btn--ghost:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+}
+
+.btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper-2);
+  transform: translateX(-101%);
+  transition: transform 400ms var(--ease-out);
+}
+
+.btn--primary:hover::after { transform: none; }
+
+.light .btn--ghost {
+  --btn-fg: var(--text-on-light);
+  border-color: var(--line-light);
+  border-color: rgb(10 20 51 / 0.25);
+}
+
+.light .btn--ghost:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.light .btn--primary {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper-2);
+}
+
+.light .btn--primary::after { background: var(--blue); }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--neon);
+}
+
+.light .link-arrow { color: var(--neon-deep); }
+.link-arrow svg { width: 1em; height: 1em; transition: transform 300ms var(--ease-out); }
+.link-arrow:hover svg { transform: translateX(4px); }
+
+/* --------------------------------------------------------------------------
+   Etiquetas
+   -------------------------------------------------------------------------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-dark);
+  border-color: rgb(154 166 198 / 0.3);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted-on-dark);
+}
+
+.light .tag {
+  border-color: rgb(10 20 51 / 0.18);
+  color: var(--muted-on-light);
+}
+
+/* --------------------------------------------------------------------------
+   Fundo técnico (grade fina)
+   -------------------------------------------------------------------------- */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--line-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+}
+
+/* --------------------------------------------------------------------------
+   Prosa (artigos, projetos, serviços)
+   -------------------------------------------------------------------------- */
+.prose {
+  max-width: 68ch;
+  font-size: 1.075rem;
+  line-height: 1.75;
+}
+
+.prose > * + * { margin-top: 1.25em; }
+
+.prose h2 {
+  font-size: var(--step-3);
+  margin-top: 2.2em;
+}
+
+.prose h3 {
+  font-size: var(--step-2);
+  margin-top: 1.8em;
+}
+
+.prose h2 + *,
+.prose h3 + * { margin-top: 0.75em; }
+
+.prose ul,
+.prose ol { padding-left: 1.25em; }
+
+.prose li + li { margin-top: 0.45em; }
+
+.prose li::marker { color: var(--neon); }
+.light .prose li::marker, .prose.on-light li::marker { color: var(--neon-deep); }
+
+.prose strong { color: var(--paper-2); font-weight: 600; }
+.light .prose strong { color: var(--ink); }
+
+.prose a { color: var(--neon); }
+.light .prose a { color: var(--blue); }
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--neon);
+  font-size: var(--step-1);
+}
+
+.prose code {
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: rgb(154 166 198 / 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   Revelação ao rolar (ativada só com JS e movimento permitido)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

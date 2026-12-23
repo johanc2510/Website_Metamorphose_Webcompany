@@ -1,0 +1,128 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getConteudos, formatDate, readingTime } from '../../lib/format';
+import { site } from '../../site.config';
+
+export const getStaticPaths = (async () => {
+  const conteudos = await getConteudos();
+  return conteudos.map((artigo) => ({
+    params: { slug: artigo.id },
+    props: { artigo, outros: conteudos.filter((c) => c.id !== artigo.id).slice(0, 2) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { artigo, outros } = Astro.props;
+const { data } = artigo;
+const { Content } = await render(artigo);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString(),
+  dateModified: (data.updated ?? data.date).toISOString(),
+  inLanguage: 'pt-BR',
+  author: { '@id': `${site.url}/#organizacao` },
+  publisher: { '@id': `${site.url}/#organizacao` },
+  mainEntityOfPage: `${site.url}/conteudos/${artigo.id}`,
+};
+---
+
+<Base title={data.title} description={data.description} type="article" jsonLd={jsonLd}>
+  <article>
+    <header class="a-hero">
+      <div class="a-hero__grid grid-bg" aria-hidden="true"></div>
+      <div class="container a-hero__inner">
+        <nav aria-label="Trilha de navegação" class="crumbs">
+          <a href="/conteudos"><Icon name="arrow" size={16} class="back" /> Conteúdos</a>
+        </nav>
+        <p class="eyebrow">{data.type}</p>
+        <h1>{data.title}</h1>
+        <p class="lead muted">{data.description}</p>
+        <p class="meta">
+          <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{readingTime(artigo.body ?? '')} min de leitura</span>
+        </p>
+        <div class="tags">{data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+      </div>
+    </header>
+
+    <div class="section light article-body">
+      <div class="container">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    outros.length > 0 && (
+      <section class="section light more" aria-labelledby="more-title">
+        <div class="container">
+          <h2 id="more-title" class="more__title">Continue lendo</h2>
+          <div class="cards-2">
+            {outros.map((a, i) => (
+              <ArticleCard article={a} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</Base>
+
+<style>
+  .a-hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(4.75rem + clamp(3rem, 2rem + 4vw, 5rem));
+    padding-bottom: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .a-hero__grid { position: absolute; inset: 0; }
+
+  .a-hero__inner {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    max-width: calc(68ch + 2 * var(--gutter));
+  }
+
+  .a-hero .eyebrow { margin-bottom: 0; }
+
+  h1 { font-size: var(--step-4); }
+
+  .meta { display: flex; gap: 0.6rem; font-size: 0.9rem; color: var(--muted-on-dark); }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted-on-dark);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover { color: var(--neon); }
+  .crumbs :global(.back) { transform: rotate(180deg); }
+
+  .article-body .container { max-width: calc(68ch + 2 * var(--gutter)); }
+
+  .more { padding-top: 0; }
+  .more .container { border-top: 1px solid var(--line-light); padding-top: var(--section); }
+  .more__title { font-size: var(--step-3); margin-bottom: 2rem; }
+
+  .cards-2 { display: grid; gap: 1.5rem; }
+  @media (min-width: 800px) { .cards-2 { grid-template-columns: repeat(2, 1fr); } }
+</style>

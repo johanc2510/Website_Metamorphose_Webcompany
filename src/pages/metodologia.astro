@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { etapas } from '../data/metodologia';
+import { pad } from '../lib/format';
+
+const faq = [
+  {
+    q: 'Quanto custa um projeto?',
+    a: 'Depende do escopo, da complexidade e das integrações necessárias. Depois da primeira conversa enviamos uma proposta com escopo, etapas e valores definidos. Quando faz sentido, sugerimos começar por uma versão menor e evoluir a partir daí.',
+  },
+  {
+    q: 'Quanto tempo leva?',
+    a: 'Uma landing page ou um site institucional costuma levar algumas semanas. Sistemas e plataformas são planejados em etapas, com entregas parciais que você pode usar e testar antes do projeto completo.',
+  },
+  {
+    q: 'Preciso saber exatamente o que quero antes de falar com vocês?',
+    a: 'Não. Muitas conversas começam com "tenho um problema e não sei bem qual é a solução". Ajudar a definir isso faz parte do nosso trabalho.',
+  },
+  {
+    q: 'Vou conseguir atualizar o conteúdo sozinho?',
+    a: 'Sim, sempre que o projeto o exige. Estruturamos o conteúdo para que textos, produtos, projetos ou artigos possam ser atualizados sem mexer no código, e explicamos como fazê-lo.',
+  },
+  {
+    q: 'O que acontece depois da entrega?',
+    a: 'Podemos acompanhar o projeto com manutenção, monitoramento e novas funcionalidades. Também entregamos documentação e acessos para que você tenha total controle sobre o que é seu.',
+  },
+  {
+    q: 'Trabalham com empresas fora da minha cidade?',
+    a: 'Sim. Trabalhamos de forma remota com clientes em todo o Brasil, com reuniões online e acompanhamento contínuo.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  title="Metodologia"
+  description="Como trabalhamos: descoberta, planejamento, design, desenvolvimento, validação, entrega e evolução. Um processo claro do problema à solução."
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow="Metodologia"
+    title="Um processo claro, do <em>problema</em> à evolução."
+    lead="Seis etapas, com objetivos e entregas definidos. Você sabe sempre em que ponto estamos, o que vem a seguir e o que vai receber."
+    crumbs={[{ href: '/metodologia', label: 'Metodologia' }]}
+  />
+
+  <section class="section" aria-label="Etapas">
+    <div class="container">
+      <ol role="list" class="timeline">
+        {
+          etapas.map((e, i) => (
+            <li class="phase" data-reveal>
+              <div class="phase__rail" aria-hidden="true">
+                <span class="phase__node" />
+              </div>
+              <div class="phase__head">
+                <span class="phase__n">{pad(i + 1)}</span>
+                <h2>{e.title}</h2>
+                <p class="phase__short">{e.short}</p>
+              </div>
+              <div class="phase__body">
+                <p class="muted">{e.detail}</p>
+                <h3 class="phase__out-title">Você recebe</h3>
+                <ul role="list" class="phase__out">
+                  {e.output.map((o) => (
+                    <li>
+                      <Icon name="check" size={18} />
+                      {o}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="faq-title">
+    <div class="container faq-wrap">
+      <div>
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2 id="faq-title">O que costumam nos perguntar.</h2>
+      </div>
+      <div class="faq">
+        {
+          faq.map((f) => (
+            <details>
+              <summary>
+                {f.q}
+                <Icon name="plus" size={20} />
+              </summary>
+              <p class="muted">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Pronto para a <em>primeira etapa</em>?" text="A descoberta começa com uma conversa. Conte-nos o contexto e marcamos uma reunião." />
+</Base>
+
+<style>
+  .timeline { position: relative; }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0 1.25rem;
+    padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .phase__rail {
+    grid-row: span 2;
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .phase__rail::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: calc(-1 * clamp(2.5rem, 2rem + 2vw, 4rem));
+    width: 1px;
+    background: linear-gradient(var(--neon), rgb(31 91 216 / 0.4));
+  }
+
+  .phase:last-child .phase__rail::before { display: none; }
+
+  .phase__node {
+    position: relative;
+    width: 15px;
+    height: 15px;
+    margin-top: 0.45rem;
+    border: 1px solid var(--neon);
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 5px var(--ink), 0 0 18px rgb(0 255 211 / 0.5);
+  }
+
+  .phase__head { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
+
+  .phase__n { font-family: var(--font-display); font-weight: 600; color: var(--neon); }
+
+  .phase h2 { font-size: var(--step-4); }
+
+  .phase__short { font-size: var(--step-1); line-height: 1.4; max-width: 30ch; }
+
+  .phase__body { display: grid; gap: 1rem; align-content: start; }
+
+  .phase__out-title {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted-on-dark);
+  }
+
+  .phase__out { display: grid; gap: 0.5rem; }
+
+  .phase__out li { display: flex; gap: 0.6rem; align-items: center; }
+  .phase__out :global(svg) { color: var(--neon); flex: none; }
+
+  @media (min-width: 960px) {
+    .phase {
+      grid-template-columns: 3rem 1fr 1fr;
+      gap: 0 3rem;
+    }
+
+    .phase__rail { grid-row: auto; }
+    .phase__head { margin: 0; align-content: start; }
+  }
+
+  .faq-wrap { display: grid; gap: 2.5rem; }
+
+  @media (min-width: 960px) {
+    .faq-wrap { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; }
+    .faq-wrap > div:first-child { position: sticky; top: 7rem; align-self: start; }
+  }
+
+  .faq-wrap h2 { font-size: var(--step-4); }
+
+  .faq details { border-bottom: 1px solid var(--line-light); }
+  .faq details:first-child { border-top: 1px solid var(--line-light); }
+
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.4rem;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.25;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq summary::-webkit-details-marker { display: none; }
+
+  .faq summary :global(svg) {
+    flex: none;
+    color: var(--neon-deep);
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .faq details[open] summary :global(svg) { transform: rotate(45deg); }
+
+  .faq details p { padding-bottom: 1.5rem; max-width: 60ch; }
+</style>

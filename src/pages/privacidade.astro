@@ -1,0 +1,78 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../site.config';
+---
+
+<Legal
+  title="Política de Privacidade"
+  description="Como a Metamorphose Webcompany coleta, usa e protege os seus dados pessoais, em conformidade com a LGPD."
+  updated="2 de novembro de 2026"
+  path="/privacidade"
+>
+  <p>
+    Esta política explica como a {site.name} trata os dados pessoais de quem visita este site ou entra em contato
+    conosco, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei n.º 13.709/2018, "LGPD").
+  </p>
+
+  <h2>1. Que dados coletamos</h2>
+  <ul>
+    <li>
+      <strong>Dados que você nos envia</strong> pelo formulário de contato, e-mail ou WhatsApp: nome, e-mail, telefone,
+      empresa e as informações que decidir compartilhar sobre o seu projeto.
+    </li>
+    <li>
+      <strong>Dados técnicos mínimos</strong> registrados automaticamente pelo servidor por razões de segurança, como
+      endereço IP, data e hora do acesso e tipo de navegador.
+    </li>
+    <li>
+      <strong>Métricas de uso agregadas</strong>, se ativadas, recolhidas por ferramentas que não usam cookies nem
+      identificam visitantes individualmente.
+    </li>
+  </ul>
+
+  <h2>2. Para que usamos os dados</h2>
+  <ul>
+    <li>Responder ao seu contato e preparar propostas (base legal: procedimentos preliminares a contrato, a seu pedido).</li>
+    <li>Proteger o site contra abuso e spam (base legal: legítimo interesse).</li>
+    <li>Entender, de forma agregada, como o site é usado para o melhorar (base legal: legítimo interesse).</li>
+  </ul>
+  <p>Não vendemos, alugamos nem compartilhamos os seus dados para fins de marketing de terceiros.</p>
+
+  <h2>3. Cookies</h2>
+  <p>
+    Este site não utiliza cookies de publicidade nem de rastreamento. Caso no futuro venham a ser utilizados cookies não
+    essenciais, pediremos o seu consentimento antes.
+  </p>
+
+  <h2>4. Com quem compartilhamos</h2>
+  <p>
+    Apenas com prestadores de serviço necessários ao funcionamento do site e da comunicação, como o provedor de
+    hospedagem e o serviço de e-mail, que tratam os dados segundo as nossas instruções e com medidas de segurança
+    adequadas.
+  </p>
+
+  <h2>5. Por quanto tempo guardamos</h2>
+  <p>
+    Os dados de contato são mantidos enquanto durar a conversa comercial e, se não houver contratação, por até 12 meses
+    depois do último contato. Registros técnicos de segurança são mantidos pelo período mínimo necessário.
+  </p>
+
+  <h2>6. Os seus direitos</h2>
+  <p>
+    Você pode, a qualquer momento, pedir a confirmação da existência de tratamento, o acesso, a correção, a
+    anonimização, a portabilidade ou a eliminação dos seus dados, bem como revogar o consentimento. Para isso, escreva
+    para <a href={`mailto:${site.email}`}>{site.email}</a>. Você também pode apresentar reclamação à Autoridade Nacional
+    de Proteção de Dados (ANPD).
+  </p>
+
+  <h2>7. Segurança</h2>
+  <p>
+    Adotamos medidas técnicas e organizacionais para proteger os dados, incluindo comunicação cifrada (HTTPS), acesso
+    restrito e proteção contra envios automatizados.
+  </p>
+
+  <h2>8. Alterações</h2>
+  <p>
+    Esta política pode ser atualizada. A data da última atualização está sempre indicada no topo da página.
+  </p>
+</Legal>

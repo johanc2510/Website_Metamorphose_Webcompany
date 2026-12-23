@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjetos } from '../../lib/format';
+
+const projetos = await getProjetos();
+const categorias = [...new Set(projetos.map((p) => p.data.category))];
+---
+
+<Base
+  title="Projetos"
+  description="Projetos da Metamorphose Webcompany: o desafio de cada cliente, a solução que construímos e as tecnologias que usamos."
+>
+  <PageHero
+    eyebrow="Projetos e portfólio"
+    title="Do desafio à <em>solução</em>."
+    lead="Cada projeto começa com um problema concreto. Aqui mostramos como o entendemos, o que construímos e com que tecnologias."
+    crumbs={[{ href: '/projetos', label: 'Projetos' }]}
+  />
+
+  <section class="section" aria-label="Lista de projetos">
+    <div class="container">
+      {
+        categorias.length > 1 && (
+          <div class="filters" role="group" aria-label="Filtrar por categoria" data-filters>
+            <button type="button" class="filter" aria-pressed="true" data-filter="*">
+              Todos
+            </button>
+            {categorias.map((c) => (
+              <button type="button" class="filter" aria-pressed="false" data-filter={c}>
+                {c}
+              </button>
+            ))}
+          </div>
+        )
+      }
+      <div class="cards-3" data-grid>
+        {
+          projetos.map((p, i) => (
+            <div data-category={p.data.category}>
+              <ProjectCard project={p} index={i % 3} />
+            </div>
+          ))
+        }
+      </div>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+    </div>
+  </section>
+
+  <CtaBand title="O próximo projeto pode ser o <em>seu</em>." />
+</Base>
+
+<script>
+  const wrap = document.querySelector('[data-filters]');
+  const items = document.querySelectorAll<HTMLElement>('[data-grid] > [data-category]');
+  const status = document.querySelector('[data-filter-status]');
+  wrap?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+    if (!btn) return;
+    const value = btn.dataset.filter;
+    wrap.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let shown = 0;
+    items.forEach((el) => {
+      const match = value === '*' || el.dataset.category === value;
+      el.hidden = !match;
+      if (match) shown++;
+    });
+    if (status) status.textContent = `${shown} projeto${shown === 1 ? '' : 's'} exibido${shown === 1 ? '' : 's'}`;
+  });
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .filter {
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgb(232 236 247 / 0.2);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted-on-dark);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 200ms ease;
+  }
+
+  .filter:hover { color: var(--text-on-dark); border-color: rgb(232 236 247 / 0.45); }
+
+  .filter[aria-pressed='true'] {
+    background: var(--neon);
+    border-color: var(--neon);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .cards-3 { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .cards-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .cards-3 { grid-template-columns: repeat(3, 1fr); } }
+</style>

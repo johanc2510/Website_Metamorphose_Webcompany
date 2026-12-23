@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projetos'>;
+  index?: number;
+}
+const { project, index = 0 } = Astro.props;
+const { data } = project;
+---
+
+<article class="project" data-reveal style={`--i:${index}`}>
+  <a href={`/projetos/${project.id}`} class="project__link">
+    <div class="project__media">
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        widths={[400, 600, 900]}
+        sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="project__body">
+      <p class="project__meta">
+        <span>{data.category}</span><span aria-hidden="true">·</span><span>{data.year}</span>
+      </p>
+      <h3>{data.title}</h3>
+      <p class="project__client">{data.client}</p>
+      <p class="project__summary">{data.summary}</p>
+      <span class="link-arrow">Ver projeto <Icon name="arrow" /></span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .project__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--ink-2);
+    transition: border-color 300ms ease, transform 400ms var(--ease-out);
+  }
+
+  .project__link:hover {
+    border-color: rgb(0 255 211 / 0.45);
+    transform: translateY(-4px);
+  }
+
+  .project__media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--ink-3);
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .project__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out);
+  }
+
+  .project__link:hover .project__media :global(img) { transform: scale(1.04); }
+
+  .project__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    padding: 1.5rem;
+  }
+
+  .project__meta {
+    display: flex;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--neon);
+  }
+
+  .project__client {
+    color: var(--muted-on-dark);
+    font-size: 0.9rem;
+  }
+
+  .project__summary {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--muted-on-dark);
+  }
+
+  .link-arrow { margin-top: auto; }
+</style>

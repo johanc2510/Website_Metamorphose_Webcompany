@@ -1,0 +1,283 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LogoMark from '../components/LogoMark.astro';
+import Icon from '../components/Icon.astro';
+import { principios } from '../data/metodologia';
+import { pad } from '../lib/format';
+import { site } from '../site.config';
+
+const mentalidade = [
+  { verbo: 'Questionar', texto: 'o que existe, em vez de aceitar que "sempre foi feito assim".' },
+  { verbo: 'Imaginar', texto: 'o que pode ser melhor, para o negócio e para quem o usa.' },
+  { verbo: 'Construir', texto: 'essa mudança, com técnica, cuidado e responsabilidade.' },
+];
+
+const valores = [
+  { title: 'Honestidade', text: 'Dizemos o que é possível, o que não é e o que não vale a pena. Sem promessas vazias.' },
+  { title: 'Curiosidade', text: 'Queremos entender como as coisas funcionam, e por que funcionam assim.' },
+  { title: 'Rigor', text: 'Os detalhes que ninguém vê são os que fazem uma solução durar.' },
+  { title: 'Proximidade', text: 'Falamos de forma clara e trabalhamos lado a lado, não por trás de um balcão.' },
+  { title: 'Evolução', text: 'Aprendemos com cada projeto e aplicamos esse aprendizado no seguinte.' },
+];
+---
+
+<Base
+  title="Sobre"
+  description="A história, o propósito e a mentalidade da Metamorphose Webcompany: uma empresa de tecnologia que existe para ajudar negócios a evoluir."
+>
+  <PageHero
+    eyebrow="Sobre a Metamorphose"
+    title="Pessoas que pensam, questionam, projetam e <em>constroem</em>."
+    lead="Somos uma empresa de tecnologia, desenvolvimento e criatividade. Existimos para ajudar negócios a evoluir, e não apenas para entregar páginas prontas."
+    crumbs={[{ href: '/sobre', label: 'Sobre' }]}
+  />
+
+  <section class="section light" aria-labelledby="h-title">
+    <div class="container story">
+      <div class="story__aside">
+        <p class="eyebrow">A nossa história</p>
+        <div class="story__year" aria-hidden="true">{site.foundingYear}</div>
+      </div>
+      <div class="story__body prose">
+        <h2 id="h-title">Uma forma de pensar antes de ser uma empresa.</h2>
+        <p>
+          A Metamorphose nasceu em {site.foundingYear} da visão de um programador e estudante de Ciência da Computação e
+          Engenharia de Software. Programar nunca foi apenas uma profissão: é uma forma de analisar problemas,
+          construir soluções e transformar ideias abstratas em algo que funciona.
+        </p>
+        <p>
+          Dessa mentalidade surgiu uma pergunta simples: e se essa forma de pensar estivesse ao serviço de outros
+          negócios? Não para vender tecnologia pela tecnologia, mas para entender o que limita cada empresa e construir
+          aquilo que a ajuda a crescer.
+        </p>
+        <p>
+          A visão individual é a origem. A Metamorphose é a estrutura que transforma essa visão numa capacidade de
+          trabalho mais ampla, que reúne <strong>desenvolvimento, design, estratégia e colaboração</strong>, e que cresce
+          a cada projeto.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section name-section" aria-labelledby="n-title">
+    <div class="container name">
+      <div class="name__mark" aria-hidden="true">
+        <LogoMark size={260} id="about" />
+      </div>
+      <div>
+        <p class="eyebrow">O nome</p>
+        <h2 id="n-title">Metamorfose: tornar‑se algo maior do que se era antes.</h2>
+        <p class="lead muted">
+          A transformação não acontece só na aparência de um negócio. Acontece na forma como ele funciona, comunica,
+          entrega valor e se prepara para o futuro. A borboleta lembra isso; os circuitos nas suas asas lembram como
+          fazemos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="pp-title">
+    <div class="container">
+      <div class="purpose">
+        <p class="eyebrow">Propósito</p>
+        <h2 id="pp-title" class="purpose__text">
+          Transformar a maneira como os negócios existem, se comunicam e crescem no ambiente digital.
+        </h2>
+      </div>
+
+      <div class="mindset">
+        <h3 class="mindset__title">A nossa mentalidade</h3>
+        <ol role="list" class="mindset__list">
+          {
+            mentalidade.map((m, i) => (
+              <li data-reveal style={`--i:${i}`}>
+                <span class="mindset__n">{pad(i + 1)}</span>
+                <strong>{m.verbo}</strong>
+                <span class="muted">{m.texto}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="v-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Valores</p>
+          <h2 id="v-title">O que não negociamos.</h2>
+        </div>
+        <p class="lead muted">
+          Queremos transmitir confiança sem ser distantes, inovar sem cair no vazio e ser profissionais sem perder a
+          personalidade.
+        </p>
+      </div>
+      <ul role="list" class="values">
+        {
+          valores.map((v, i) => (
+            <li class="value" data-reveal style={`--i:${i}`}>
+              <h3>{v.title}</h3>
+              <p class="muted">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="w-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Como trabalhamos</p>
+        <h2 id="w-title" class="prose-width">Cinco princípios em cada projeto.</h2>
+      </div>
+      <ol role="list" class="work">
+        {
+          principios.map((p, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <span class="work__n">{pad(i + 1)}</span>
+              <h3>{p.title}</h3>
+              <p class="muted">{p.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="work__more"><a href="/metodologia" class="link-arrow">Ver a metodologia em detalhe <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <CtaBand title="Vamos construir a <em>próxima versão</em> do seu negócio?" />
+</Base>
+
+<style>
+  .story {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 960px) {
+    .story { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; }
+  }
+
+  .story__year {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 3rem + 10vw, 12rem);
+    font-weight: 700;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--neon-deep);
+  }
+
+  .story__body h2 { margin-top: 0; font-size: var(--step-4); }
+
+  .name {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 860px) {
+    .name { grid-template-columns: 0.7fr 1.3fr; gap: 5rem; }
+  }
+
+  .name__mark {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    max-width: 380px;
+    border: 1px solid var(--line-dark);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(0 255 211 / 0.1), transparent 65%);
+  }
+
+  .name__mark :global(svg) { width: 62%; height: auto; }
+
+  .name h2 { margin-bottom: 1.5rem; }
+
+  .purpose {
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .purpose__text {
+    font-size: var(--step-4);
+    max-width: 22ch;
+  }
+
+  .mindset {
+    display: grid;
+    gap: 2rem;
+    padding-top: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+
+  @media (min-width: 860px) {
+    .mindset { grid-template-columns: 0.8fr 2fr; gap: 4rem; }
+  }
+
+  .mindset__title { font-size: var(--step-2); }
+
+  .mindset__list { display: grid; gap: 1.75rem; }
+
+  .mindset__list li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.25rem 1rem;
+  }
+
+  .mindset__list strong {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1;
+  }
+
+  .mindset__list .muted { grid-column: 2; }
+
+  .mindset__n {
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--neon-deep);
+    padding-top: 0.4rem;
+  }
+
+  .values {
+    display: grid;
+    gap: 1px;
+    background: var(--line-dark);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) { .values { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .values { grid-template-columns: repeat(5, 1fr); } }
+
+  .value {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding: 1.75rem;
+    background: var(--ink);
+  }
+
+  .value h3 { font-size: var(--step-1); color: var(--neon); }
+  .value p { font-size: 0.95rem; }
+
+  .work {
+    display: grid;
+    gap: 2.5rem 2rem;
+  }
+
+  @media (min-width: 700px) { .work { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1060px) { .work { grid-template-columns: repeat(5, 1fr); } }
+
+  .work li { display: grid; gap: 0.6rem; align-content: start; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+  .work h3 { font-size: var(--step-1); }
+  .work p { font-size: 0.95rem; }
+  .work__n { font-family: var(--font-display); font-weight: 700; color: var(--neon-deep); }
+  .work__more { margin-top: 3rem; }
+</style>

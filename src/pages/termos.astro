@@ -1,0 +1,51 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../site.config';
+---
+
+<Legal
+  title="Termos de Uso"
+  description="Condições de utilização do site da Metamorphose Webcompany."
+  updated="2 de novembro de 2026"
+  path="/termos"
+>
+  <p>Ao usar este site, você concorda com os termos abaixo. Se não concordar, por favor não o utilize.</p>
+
+  <h2>1. Finalidade do site</h2>
+  <p>
+    Este site apresenta a {site.name}, os seus serviços, projetos e conteúdos, e permite iniciar um contato comercial.
+    As informações têm caráter informativo e não constituem proposta comercial vinculativa. Propostas são sempre
+    enviadas por escrito, com escopo, prazos e valores definidos.
+  </p>
+
+  <h2>2. Propriedade intelectual</h2>
+  <p>
+    A marca, o logotipo, os textos, o design e o código deste site pertencem à {site.name}, salvo indicação em
+    contrário. As imagens de projetos são exibidas com autorização dos respectivos clientes ou referem-se a projetos
+    próprios. Não é permitida a reprodução sem autorização prévia.
+  </p>
+
+  <h2>3. Uso adequado</h2>
+  <p>
+    Você se compromete a não utilizar o site para fins ilícitos, a não tentar comprometer a sua segurança ou
+    disponibilidade e a não enviar conteúdos ofensivos ou automatizados através do formulário.
+  </p>
+
+  <h2>4. Links externos</h2>
+  <p>
+    O site pode conter links para sites de terceiros, como redes sociais e projetos de clientes. Não somos responsáveis
+    pelo conteúdo nem pelas práticas de privacidade desses sites.
+  </p>
+
+  <h2>5. Responsabilidade</h2>
+  <p>
+    Procuramos manter as informações corretas e atualizadas, mas não garantimos que o site esteja livre de erros ou
+    disponível ininterruptamente.
+  </p>
+
+  <h2>6. Privacidade</h2>
+  <p>O tratamento de dados pessoais é descrito na <a href="/privacidade">Política de Privacidade</a>.</p>
+
+  <h2>7. Legislação aplicável</h2>
+  <p>Estes termos são regidos pela legislação brasileira.</p>
+</Legal>

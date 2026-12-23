@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getConteudos } from '../../lib/format';
+
+const conteudos = await getConteudos();
+---
+
+<Base
+  title="Conteúdos"
+  description="Artigos, insights e estudos de caso sobre tecnologia, desenvolvimento, experiência digital e transformação de negócios."
+>
+  <PageHero
+    eyebrow="Conteúdos e conhecimento"
+    title="Pensar em voz alta sobre <em>tecnologia</em> e negócios."
+    lead="Artigos, insights e estudos de caso sobre desenvolvimento, experiência digital e transformação de negócios, explicados sem jargão desnecessário."
+    crumbs={[{ href: '/conteudos', label: 'Conteúdos' }]}
+  />
+
+  <section class="section light" aria-label="Lista de conteúdos">
+    <div class="container">
+      {
+        conteudos.length ? (
+          <div class="cards-2">
+            {conteudos.map((a, i) => (
+              <ArticleCard article={a} index={i % 2} />
+            ))}
+          </div>
+        ) : (
+          <p class="muted">Em breve publicaremos os primeiros conteúdos.</p>
+        )
+      }
+      <p class="rss muted">
+        Acompanhe as novidades pelo <a href="/rss.xml">feed RSS</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .cards-2 { display: grid; gap: 1.5rem; }
+  @media (min-width: 800px) { .cards-2 { grid-template-columns: repeat(2, 1fr); } }
+  .rss { margin-top: 2.5rem; font-size: 0.9rem; }
+</style>

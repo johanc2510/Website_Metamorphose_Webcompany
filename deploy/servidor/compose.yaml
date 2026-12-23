@@ -1,0 +1,27 @@
+# Metamorphose Webcompany no servidor próprio (ver LEIA-ME.md).
+# Fica em /opt/metamorphose/. Projeto separado do FullBag; só escuta em 127.0.0.1:3200 (o Cloudflare Tunnel chega aqui).
+name: metamorphose
+
+services:
+  web:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3200:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./www:/var/www/site:ro
+    depends_on:
+      - php
+    mem_limit: 256m
+
+  # Só para o formulário (api/contato.php)
+  php:
+    image: php:8.3-fpm-alpine
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./www:/var/www/site:ro
+      - ./php-fpm-env.conf:/usr/local/etc/php-fpm.d/zz-env.conf:ro
+      - ./dados:/var/lib/metamorphose
+    mem_limit: 256m

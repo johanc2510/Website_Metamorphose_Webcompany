@@ -1,0 +1,255 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getServicos, getProjetos, pad } from '../../lib/format';
+import { site } from '../../site.config';
+
+export const getStaticPaths = (async () => {
+  const servicos = await getServicos();
+  return servicos.map((servico, i) => ({
+    params: { slug: servico.id },
+    props: { servico, next: servicos[(i + 1) % servicos.length], index: i },
+  }));
+}) satisfies GetStaticPaths;
+
+const { servico, next, index } = Astro.props;
+const { data } = servico;
+const { Content } = await render(servico);
+const relacionados = (await getProjetos()).filter((p) => p.data.services.some((s) => s.id === servico.id)).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: data.title,
+  description: data.summary,
+  serviceType: data.kicker,
+  provider: { '@id': `${site.url}/#organizacao` },
+  areaServed: 'BR',
+};
+---
+
+<Base title={data.title} description={data.summary} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow={`Serviço ${pad(index + 1)} · ${data.kicker}`}
+    title={data.title}
+    lead={data.summary}
+    crumbs={[
+      { href: '/servicos', label: 'Serviços' },
+      { href: `/servicos/${servico.id}`, label: data.title },
+    ]}
+  >
+    <div class="btn-row hero-actions">
+      <a href={`/contato?servico=${servico.id}`} class="btn btn--primary">Pedir orçamento <Icon name="arrow" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section light" aria-labelledby="pb-title">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Sinais</p>
+        <h2 id="pb-title">Reconhece algum destes cenários?</h2>
+      </div>
+      <ul role="list" class="problems">
+        {
+          data.problems.map((p, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <span class="problems__mark" aria-hidden="true" />
+              {p}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ap-title">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">A nossa abordagem</p>
+        <h2 id="ap-title">Como pensamos este trabalho.</h2>
+      </div>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="dl-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">O que podemos fazer</p>
+          <h2 id="dl-title">Entregas possíveis.</h2>
+        </div>
+        <p class="lead muted">Cada projeto combina apenas o que faz sentido para o seu objetivo.</p>
+      </div>
+      <ul role="list" class="deliverables">
+        {
+          data.deliverables.map((d, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <Icon name="check" size={20} />
+              {d}
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul role="list" class="benefits">
+        {
+          data.benefits.map((b, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <span class="benefits__bar" aria-hidden="true" />
+              <h3>{b.title}</h3>
+              <p class="muted">{b.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    relacionados.length > 0 && (
+      <section class="section" aria-labelledby="rp-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Na prática</p>
+            <h2 id="rp-title">Projetos relacionados.</h2>
+          </div>
+          <div class="cards-3">
+            {relacionados.map((p, i) => (
+              <ProjectCard project={p} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <nav class="next" aria-label="Próximo serviço">
+    <a href={`/servicos/${next.id}`} class="container next__link">
+      <span class="next__label">Próximo serviço</span>
+      <span class="next__title">{next.data.title} <Icon name="arrow" size={36} /></span>
+    </a>
+  </nav>
+
+  <CtaBand
+    title={`Vamos falar sobre <em>${data.title.toLowerCase()}</em>?`}
+    text="Descreva o seu contexto e o que gostaria de mudar. Respondemos com perguntas e um caminho possível."
+  />
+</Base>
+
+<style>
+  .hero-actions { margin-top: 2.5rem; }
+
+  .split {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 960px) {
+    .split { grid-template-columns: 0.85fr 1.15fr; gap: 5rem; }
+    .split > div:first-child { position: sticky; top: 7rem; align-self: start; }
+  }
+
+  .split h2 { font-size: var(--step-4); }
+
+  .problems { display: grid; }
+
+  .problems li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 1rem;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--line-light);
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+
+  .problems li:first-child { border-top: 1px solid var(--line-light); }
+
+  .problems__mark {
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-top: 0.55rem;
+    border: 1px solid var(--neon-deep);
+    transform: rotate(45deg);
+  }
+
+  .deliverables {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 700px) { .deliverables { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1060px) { .deliverables { grid-template-columns: repeat(3, 1fr); } }
+
+  .deliverables li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 1.1rem 1.25rem;
+    background: var(--paper-2);
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius);
+    font-weight: 500;
+  }
+
+  .deliverables :global(svg) { flex: none; color: var(--neon-deep); }
+
+  .benefits {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+
+  @media (min-width: 860px) { .benefits { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+
+  .benefits li { display: grid; gap: 0.75rem; align-content: start; }
+
+  .benefits__bar {
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--neon-deep) 40%, transparent);
+    margin-bottom: 0.5rem;
+  }
+
+  .cards-3 { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .cards-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .cards-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  .next { border-top: 1px solid var(--line-dark); }
+
+  .next__link {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+    text-decoration: none;
+  }
+
+  .next__label {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted-on-dark);
+  }
+
+  .next__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    line-height: 1;
+    transition: color 250ms ease;
+  }
+
+  .next__title :global(svg) { flex: none; transition: transform 400ms var(--ease-out); }
+  .next__link:hover .next__title { color: var(--neon); }
+  .next__link:hover .next__title :global(svg) { transform: translateX(8px); }
+</style>

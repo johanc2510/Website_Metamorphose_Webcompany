@@ -1,0 +1,144 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { getServicos, pad } from '../../lib/format';
+
+const servicos = await getServicos();
+---
+
+<Base
+  title="Serviços"
+  description="Desenvolvimento web, software sob medida, aplicações, design de experiência e estratégia digital. Reunimos as competências certas para cada problema."
+>
+  <PageHero
+    eyebrow="Serviços"
+    title="Do primeiro site ao sistema que <em>organiza</em> o negócio."
+    lead="Não somos um catálogo. Entendemos o contexto de cada cliente e reunimos as competências necessárias para a solução mais adequada."
+    crumbs={[{ href: '/servicos', label: 'Serviços' }]}
+  />
+
+  <section class="section" aria-label="Áreas de atuação">
+    <div class="container">
+      <ol role="list" class="svc-list">
+        {
+          servicos.map((s, i) => (
+            <li data-reveal>
+              <a href={`/servicos/${s.id}`} class="svc">
+                <span class="svc__n">{pad(i + 1)}</span>
+                <span class="svc__icon">
+                  <Icon name={s.data.icon} size={30} />
+                </span>
+                <span class="svc__main">
+                  <h2>{s.data.title}</h2>
+                  <span class="svc__kicker">{s.data.kicker}</span>
+                </span>
+                <span class="svc__summary muted">{s.data.summary}</span>
+                <span class="svc__go" aria-hidden="true">
+                  <Icon name="arrow-up-right" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section light" aria-labelledby="c-title">
+    <div class="container combine">
+      <div>
+        <p class="eyebrow">Combinação</p>
+        <h2 id="c-title">Os melhores resultados aparecem quando as áreas trabalham juntas.</h2>
+      </div>
+      <div class="prose on-light">
+        <p>
+          Uma loja virtual precisa de desenvolvimento, mas também de uma experiência de compra clara e de uma estratégia
+          para atrair clientes. Um sistema interno precisa de boa arquitetura, mas também de telas que a equipe consiga
+          usar sem formação extensa.
+        </p>
+        <p>
+          Por isso não pensamos em serviços isolados. Começamos pelo problema e montamos a combinação certa, seja um
+          projeto pequeno e focado ou uma parceria contínua.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Conte-nos o problema. <em>Nós</em> ajudamos a encontrar o serviço." />
+</Base>
+
+<style>
+  .svc-list { border-top: 1px solid var(--line-dark); }
+
+  .svc {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    padding-block: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
+    border-bottom: 1px solid var(--line-dark);
+    text-decoration: none;
+    transition: background-color 300ms ease, padding 400ms var(--ease-out);
+  }
+
+  .svc__n {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--muted-on-dark);
+  }
+
+  .svc__icon { display: none; color: var(--neon); }
+
+  .svc__main { display: grid; gap: 0.4rem; }
+
+  .svc h2 {
+    font-size: var(--step-3);
+    transition: color 250ms ease;
+  }
+
+  .svc__kicker { font-size: 0.9rem; color: var(--neon); }
+
+  .svc__summary { grid-column: 1 / -1; }
+
+  .svc__go {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgb(232 236 247 / 0.2);
+    border-radius: 50%;
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, transform 400ms var(--ease-out);
+  }
+
+  .svc:hover h2 { color: var(--neon); }
+  .svc:hover .svc__go {
+    background: var(--neon);
+    border-color: var(--neon);
+    color: var(--ink);
+    transform: rotate(45deg);
+  }
+
+  @media (min-width: 900px) {
+    .svc {
+      grid-template-columns: 3rem 3.5rem 1.1fr 1fr 3rem;
+      gap: 2rem;
+    }
+
+    .svc__icon { display: block; }
+    .svc__summary { grid-column: auto; }
+    .svc:hover { padding-inline: 1rem; background: var(--ink-2); }
+  }
+
+  .combine {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .combine { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  }
+
+  .combine h2 { font-size: var(--step-4); }
+</style>

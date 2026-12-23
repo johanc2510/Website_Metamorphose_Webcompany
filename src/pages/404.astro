@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Página não encontrada" noindex>
+  <section class="nf">
+    <div class="nf__grid grid-bg" aria-hidden="true"></div>
+    <div class="container nf__inner">
+      <p class="nf__code" aria-hidden="true">404</p>
+      <p class="eyebrow">Página não encontrada</p>
+      <h1>Esta página ainda está no casulo.</h1>
+      <p class="lead muted">O endereço pode ter mudado ou nunca ter existido. Vamos levar você de volta ao caminho certo.</p>
+      <div class="btn-row">
+        <a href="/" class="btn btn--primary">Ir para o início <Icon name="arrow" /></a>
+        <a href="/contato" class="btn btn--ghost">Falar conosco</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    position: relative;
+    min-height: 90svh;
+    display: grid;
+    align-items: center;
+    padding-top: 6rem;
+    overflow: hidden;
+  }
+
+  .nf__grid { position: absolute; inset: 0; }
+  .nf__inner { position: relative; display: grid; gap: 1.25rem; justify-items: start; }
+  .nf h1 { font-size: var(--step-4); max-width: 16ch; }
+  .nf .eyebrow { margin: 0; }
+  .nf .btn-row { margin-top: 1rem; }
+
+  .nf__code {
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 4rem + 12vw, 14rem);
+    font-weight: 700;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(0 255 211 / 0.5);
+  }
+</style>

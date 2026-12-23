@@ -1,0 +1,94 @@
+---
+/** Cabeçalho das páginas internas. */
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  crumbs?: Array<{ href: string; label: string }>;
+}
+const { eyebrow, title, lead, crumbs } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="page-hero__grid grid-bg" aria-hidden="true"></div>
+  <div class="page-hero__glow" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    {
+      crumbs && (
+        <nav aria-label="Trilha de navegação" class="crumbs">
+          <ol role="list">
+            <li><a href="/">Início</a></li>
+            {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+          </ol>
+        </nav>
+      )
+    }
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 set:html={title} />
+    {lead && <p class="lead muted">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(4.75rem + clamp(3.5rem, 2rem + 6vw, 7rem));
+    padding-bottom: clamp(3.5rem, 2rem + 5vw, 6rem);
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .page-hero__grid {
+    position: absolute;
+    inset: 0;
+  }
+
+  .page-hero__glow {
+    position: absolute;
+    width: 46rem;
+    height: 46rem;
+    right: -16rem;
+    top: -22rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(0 255 211 / 0.13), rgb(31 91 216 / 0.08) 40%, transparent 70%);
+  }
+
+  .page-hero__inner {
+    position: relative;
+  }
+
+  h1 {
+    font-size: var(--step-5);
+    max-width: 18ch;
+  }
+
+  h1 :global(em) {
+    font-style: normal;
+    color: var(--neon);
+  }
+
+  .lead {
+    margin-top: 1.75rem;
+    max-width: 52ch;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.85rem;
+    color: var(--muted-on-dark);
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+    opacity: 0.5;
+  }
+
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { color: var(--neon); }
+  .crumbs li:last-child a { color: var(--text-on-dark); pointer-events: none; }
+</style>

@@ -1,0 +1,180 @@
+---
+import { getCollection } from 'astro:content';
+import LogoMark from './LogoMark.astro';
+import Icon from './Icon.astro';
+import { site, nav } from '../site.config';
+
+const servicos = (await getCollection('servicos')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="/" class="footer__logo" aria-label="Metamorphose Webcompany, página inicial">
+          <LogoMark size={52} id="ftr" />
+        </a>
+        <p class="footer__tagline">{site.tagline}</p>
+        <a href="/contato" class="link-arrow">Iniciar uma conversa <Icon name="arrow" /></a>
+      </div>
+
+      <nav class="footer__col" aria-label="Institucional">
+        <h2 class="footer__title">Empresa</h2>
+        <ul role="list">
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href="/contato">Contato e orçamento</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Serviços">
+        <h2 class="footer__title">Serviços</h2>
+        <ul role="list">
+          {servicos.map((s) => <li><a href={`/servicos/${s.id}`}>{s.data.title}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Contato</h2>
+        <ul role="list" class="footer__contact">
+          <li>
+            <a href={`mailto:${site.email}`}><Icon name="mail" size={18} />{site.email}</a>
+          </li>
+          {
+            site.phones.map((p) => (
+              <li>
+                <a href={p.whatsapp} rel="noopener" target="_blank">
+                  <Icon name="whatsapp" size={18} />
+                  {p.label}
+                  <span class="sr-only"> (WhatsApp, abre numa nova aba)</span>
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href={site.social.instagram} rel="noopener" target="_blank">
+              <Icon name="instagram" size={18} />@metamorphose_webcompany
+              <span class="sr-only"> (Instagram, abre numa nova aba)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {year} {site.name}. Desde {site.foundingYear}.</p>
+      <ul role="list" class="footer__legal">
+        <li><a href="/privacidade">Privacidade</a></li>
+        <li><a href="/termos">Termos de uso</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer__word" aria-hidden="true">METAMORPHOSE</p>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(4rem, 3rem + 4vw, 6rem);
+    border-top: 1px solid var(--line-dark);
+    background: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  .footer__top {
+    display: grid;
+    gap: 2.75rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 720px) {
+    .footer__top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (min-width: 1060px) {
+    .footer__top { grid-template-columns: 1.4fr 0.8fr 1.1fr 1.2fr; }
+  }
+
+  .footer__brand {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .footer__logo { width: max-content; }
+
+  .footer__tagline {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.1;
+    max-width: 16ch;
+  }
+
+  .footer__title {
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--neon);
+  }
+
+  .footer__col ul { display: grid; gap: 0.55rem; }
+
+  .footer__col a {
+    color: var(--muted-on-dark);
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+
+  .footer__col a:hover { color: var(--text-on-dark); }
+
+  .footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    word-break: break-word;
+  }
+
+  .footer__contact :global(svg) { flex: none; color: var(--neon); }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+    color: var(--muted-on-dark);
+    font-size: 0.85rem;
+  }
+
+  .footer__legal {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer__legal a {
+    text-decoration: none;
+  }
+
+  .footer__legal a:hover { color: var(--text-on-dark); }
+
+  .footer__word {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 15.5vw, 15rem);
+    line-height: 0.72;
+    letter-spacing: -0.02em;
+    text-align: center;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(0 255 211 / 0.18);
+    user-select: none;
+    transform: translateY(12%);
+  }
+</style>

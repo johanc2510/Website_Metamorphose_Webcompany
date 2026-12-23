@@ -1,0 +1,27 @@
+---
+/** Destino do formulário quando o navegador não executa JavaScript. */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+---
+
+<Base title="Mensagem enviada" noindex>
+  <section class="done">
+    <div class="container done__inner">
+      <p class="eyebrow">Mensagem enviada</p>
+      <h1>Obrigado. A conversa já começou.</h1>
+      <p class="lead muted">Recebemos o seu contato e responderemos em até 2 dias úteis no e-mail indicado.</p>
+      <div class="btn-row">
+        <a href="/projetos" class="btn btn--primary">Ver projetos <Icon name="arrow" /></a>
+        <a href="/" class="btn btn--ghost">Voltar ao início</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .done { min-height: 80svh; display: grid; align-items: center; padding-top: 6rem; }
+  .done__inner { display: grid; gap: 1.25rem; justify-items: start; }
+  .done h1 { font-size: var(--step-4); max-width: 18ch; }
+  .done .eyebrow { margin: 0; }
+  .done .btn-row { margin-top: 1rem; }
+</style>

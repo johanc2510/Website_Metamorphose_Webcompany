@@ -1,0 +1,731 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Montagem from '../components/Montagem.astro';
+import rajdhani600 from '@fontsource/rajdhani/files/rajdhani-latin-600-normal.woff2?url';
+import rajdhani700 from '@fontsource/rajdhani/files/rajdhani-latin-700-normal.woff2?url';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { getServicos, getProjetos, getConteudos, pad } from '../lib/format';
+import { etapas, principios } from '../data/metodologia';
+import { site } from '../site.config';
+
+const servicos = await getServicos();
+const projetos = (await getProjetos()).filter((p) => p.data.featured).slice(0, 3);
+const conteudos = (await getConteudos()).slice(0, 2);
+
+const transformacoes = [
+  { antes: 'Informação espalhada em planilhas e mensagens', depois: 'Um sistema que centraliza e organiza' },
+  { antes: 'Um site que ninguém encontra', depois: 'Uma presença que aparece e converte' },
+  { antes: 'Tarefas manuais repetidas todos os dias', depois: 'Processos automatizados' },
+  { antes: 'Contatos que se perdem pelo caminho', depois: 'Um fluxo comercial acompanhado' },
+  { antes: 'Uma ideia num papel', depois: 'Um produto funcional e testado' },
+];
+
+const publicos = [
+  {
+    title: 'Para quem está começando',
+    text: 'Uma presença digital profissional, clara e bem feita, que coloca o seu negócio ao nível do que você entrega.',
+  },
+  {
+    title: 'Para empresas estabelecidas',
+    text: 'Sistemas, integrações e automações que reduzem retrabalho, organizam dados e abrem espaço para crescer.',
+  },
+  {
+    title: 'Para parceiros e profissionais',
+    text: 'Uma equipe técnica com quem colaborar em projetos que exigem desenvolvimento sólido e boa experiência.',
+  },
+];
+---
+
+<Base>
+  <script is:inline slot="head" src="/montagem.js?v=2"></script>
+  {
+    // a montagem mede o texto, por isso as fontes chegam primeiro
+    [rajdhani600, rajdhani700, inter].map((href) => (
+      <link slot="head" rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))
+  }
+  <Montagem />
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__grid grid-bg" aria-hidden="true"></div>
+    <div class="hero__canvas-wrap" aria-hidden="true">
+      <canvas class="hero__canvas" data-morph></canvas>
+    </div>
+    <div class="container hero__inner">
+      <p class="eyebrow">Tecnologia · Design · Estratégia</p>
+      <h1 id="hero-title">
+        Vamos fazer a <span class="hero__word">metamorfose</span> digital no seu negócio.
+      </h1>
+      <p class="lead hero__lead">
+        Desenvolvemos sites, sistemas e estratégias digitais para negócios que querem funcionar melhor, comunicar com
+        clareza e crescer com consistência.
+      </p>
+      <div class="btn-row">
+        <a href="/contato" class="btn btn--primary">Iniciar um projeto <Icon name="arrow" /></a>
+        <a href="/projetos" class="btn btn--ghost">Ver projetos</a>
+      </div>
+    </div>
+    <div class="container hero__facts">
+      <dl>
+        <div><dt>Desde</dt><dd>{site.foundingYear}</dd></div>
+        <div><dt>Do site</dt><dd>ao sistema</dd></div>
+        <div><dt>Atendimento</dt><dd>Brasil e remoto</dd></div>
+      </dl>
+      <a href="#transformacao" class="hero__scroll">
+        <span>Role para descobrir</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ PONTO DE PARTIDA ============ -->
+  <section class="section light" id="transformacao" aria-labelledby="t-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">01 · O ponto de partida</p>
+          <h2 id="t-title">Todo negócio tem potencial. Nem todo tem as ferramentas para o explorar.</h2>
+        </div>
+        <p class="lead muted">
+          Por trás de cada projeto há algo que limita o crescimento: um processo lento, uma comunicação confusa, uma
+          oportunidade que ainda não foi explorada. É aí que começamos.
+        </p>
+      </div>
+
+      <ol role="list" class="transform-list">
+        {
+          transformacoes.map((t, i) => (
+            <li class="transform-row" data-reveal style={`--i:${i}`}>
+              <span class="transform-row__n">{pad(i + 1)}</span>
+              <span class="transform-row__before">
+                <span class="sr-only">Antes: </span>
+                {t.antes}
+              </span>
+              <span class="transform-row__arrow" aria-hidden="true">
+                <Icon name="arrow" />
+              </span>
+              <span class="transform-row__after">
+                <span class="sr-only">Depois: </span>
+                {t.depois}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ SERVIÇOS ============ -->
+  <section class="section" aria-labelledby="s-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">02 · O que fazemos</p>
+          <h2 id="s-title">Competências reunidas em torno do seu problema.</h2>
+        </div>
+        <p class="lead muted">
+          Do primeiro site a sistemas mais complexos. Juntamos desenvolvimento, design e estratégia conforme o que cada
+          projeto realmente precisa.
+        </p>
+      </div>
+
+      <ul role="list" class="services">
+        {
+          servicos.map((s, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <a href={`/servicos/${s.id}`} class="service">
+                <span class="service__top">
+                  <span class="service__icon">
+                    <Icon name={s.data.icon} size={28} />
+                  </span>
+                  <span class="service__n">{pad(i + 1)}</span>
+                </span>
+                <h3>{s.data.title}</h3>
+                <p class="service__kicker">{s.data.kicker}</p>
+                <p class="service__summary">{s.data.summary}</p>
+                <span class="link-arrow">
+                  Saber mais <Icon name="arrow" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+        <li data-reveal style="--i:5">
+          <a href="/contato" class="service service--cta">
+            <h3>Não sabe por onde começar?</h3>
+            <p class="service__summary">
+              Descreva o desafio. Ajudamos a identificar a solução mais adequada, mesmo que seja menor do que imaginava.
+            </p>
+            <span class="link-arrow">
+              Conversar <Icon name="arrow" />
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PRINCÍPIOS ============ -->
+  <section class="section light principles-section" aria-labelledby="p-title">
+    <div class="container principles">
+      <div class="principles__head">
+        <p class="eyebrow">03 · Como pensamos</p>
+        <h2 id="p-title">Não vendemos tecnologia pela tecnologia.</h2>
+        <p class="lead muted">
+          Queremos entender o que precisa mudar e descobrir como contribuir para essa mudança. Cinco princípios guiam
+          cada projeto.
+        </p>
+        <a href="/sobre" class="link-arrow">Conheça a Metamorphose <Icon name="arrow" /></a>
+      </div>
+      <ol role="list" class="principles__list">
+        {
+          principios.map((p, i) => (
+            <li class="principle" data-reveal>
+              <span class="principle__n">{pad(i + 1)}</span>
+              <div>
+                <h3>{p.title}</h3>
+                <p class="muted">{p.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PROJETOS ============ -->
+  <section class="section" aria-labelledby="pr-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">04 · Projetos</p>
+          <h2 id="pr-title">Trabalho real, explicado do desafio à solução.</h2>
+        </div>
+        <div class="head-aside">
+          <p class="lead muted">Cada projeto começa com um problema concreto. Mostramos como o abordamos.</p>
+          <a href="/projetos" class="link-arrow">Todos os projetos <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="cards-3">
+        {projetos.map((p, i) => <ProjectCard project={p} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METODOLOGIA ============ -->
+  <section class="section method-teaser" aria-labelledby="m-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">05 · Metodologia</p>
+          <h2 id="m-title">Um processo claro, do problema à evolução.</h2>
+        </div>
+        <div class="head-aside">
+          <p class="lead muted">Você sabe sempre em que etapa estamos, o que vem a seguir e o que vai receber.</p>
+          <a href="/metodologia" class="link-arrow">Ver a metodologia completa <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <ol role="list" class="steps">
+        {
+          etapas.map((e, i) => (
+            <li class="step" data-reveal style={`--i:${i}`}>
+              <span class="step__dot" aria-hidden="true" />
+              <span class="step__n">{pad(i + 1)}</span>
+              <h3>{e.title}</h3>
+              <p class="muted">{e.short}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PARA QUEM ============ -->
+  <section class="section light" aria-labelledby="a-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">06 · Para quem</p>
+        <h2 id="a-title" class="prose-width">Um parceiro tecnológico em cada fase do negócio.</h2>
+      </div>
+      <ul role="list" class="audiences">
+        {
+          publicos.map((p, i) => (
+            <li class="audience" data-reveal style={`--i:${i}`}>
+              <span class="audience__bar" aria-hidden="true" />
+              <h3>{p.title}</h3>
+              <p class="muted">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        conteudos.length > 0 && (
+          <div class="insights">
+            <div class="insights__head">
+              <h2 class="insights__title">Conteúdos e conhecimento</h2>
+              <a href="/conteudos" class="link-arrow">
+                Ver todos <Icon name="arrow" />
+              </a>
+            </div>
+            <div class="cards-2">
+              {conteudos.map((a, i) => (
+                <ArticleCard article={a} index={i} />
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  import { mountMetamorphosis } from '../scripts/metamorphosis';
+  import { runMontagem } from '../scripts/montagem';
+
+  // a borboleta só se forma depois de a página estar montada
+  const montagem = runMontagem();
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-morph]');
+  if (canvas) mountMetamorphosis(canvas, montagem);
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+    padding-top: 4.75rem;
+  }
+
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__canvas-wrap {
+    position: absolute;
+    inset: 4.75rem 0 0 auto;
+    width: 100%;
+    opacity: 0.35;
+  }
+
+  .hero__canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (min-width: 960px) {
+    .hero__canvas-wrap {
+      width: 54%;
+      opacity: 1;
+    }
+  }
+
+  .hero__inner {
+    position: relative;
+    align-self: center;
+    padding-block: 3rem;
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+    font-size: clamp(2.7rem, 1.5rem + 4.4vw, 5.3rem);
+  }
+
+  .hero__word {
+    background: linear-gradient(90deg, #3a7bff, var(--neon));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero__lead {
+    margin-block: 1.75rem 2.5rem;
+    max-width: 46ch;
+    color: var(--muted-on-dark);
+  }
+
+  .hero__facts {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .hero__facts dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 0;
+  }
+
+  .hero__facts dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted-on-dark);
+  }
+
+  .hero__facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .hero__scroll {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted-on-dark);
+  }
+
+  @media (min-width: 760px) {
+    .hero__scroll { display: inline-flex; }
+  }
+
+  .hero__scroll-line {
+    position: relative;
+    width: 3.5rem;
+    height: 1px;
+    background: var(--line-dark);
+    overflow: hidden;
+  }
+
+  .hero__scroll-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--neon);
+    animation: scan 2.4s var(--ease-out) infinite;
+  }
+
+  @keyframes scan {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+
+  /* ---------- Antes → depois ---------- */
+  .transform-list {
+    border-top: 1px solid var(--line-light);
+  }
+
+  .transform-row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .transform-row__n {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--neon-deep);
+    grid-row: span 2;
+    align-self: start;
+    padding-top: 0.15rem;
+  }
+
+  .transform-row__before {
+    color: var(--muted-on-light);
+    text-decoration: line-through 1px;
+    text-decoration-color: currentColor;
+    transition: text-decoration-color 700ms ease 300ms;
+  }
+
+  .js .transform-row:not(.is-visible) .transform-row__before { text-decoration-color: transparent; }
+
+  .transform-row__arrow { display: none; }
+
+  .transform-row__after {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  @media (min-width: 860px) {
+    .transform-row {
+      grid-template-columns: 3.5rem 1fr 3rem 1.15fr;
+      padding-block: 1.75rem;
+    }
+
+    .transform-row__n { grid-row: auto; align-self: center; padding: 0; }
+
+    .transform-row__arrow {
+      display: block;
+      color: var(--neon-deep);
+    }
+  }
+
+  /* ---------- Serviços ---------- */
+  .services {
+    display: grid;
+    gap: 1px;
+    background: var(--line-dark);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  @media (min-width: 700px) {
+    .services { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1060px) {
+    .services { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .services > li { display: flex; }
+
+  .service {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    background: var(--ink);
+    text-decoration: none;
+    transition: background-color 300ms ease;
+  }
+
+  .service::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--neon));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .service:hover { background: var(--ink-2); }
+  .service:hover::before { transform: none; }
+
+  .service__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1.5rem;
+  }
+
+  .service__icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid rgb(0 255 211 / 0.3);
+    border-radius: 10px;
+    color: var(--neon);
+  }
+
+  .service__n {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--muted-on-dark);
+  }
+
+  .service__kicker {
+    font-size: 0.85rem;
+    color: var(--neon);
+  }
+
+  .service__summary {
+    color: var(--muted-on-dark);
+    margin-bottom: 1.25rem;
+  }
+
+  .service .link-arrow { margin-top: auto; }
+
+  .service--cta {
+    justify-content: flex-end;
+    background:
+      radial-gradient(circle at 100% 0%, rgb(0 255 211 / 0.14), transparent 60%),
+      var(--ink-2);
+  }
+
+  /* ---------- Princípios ---------- */
+  .principles {
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 960px) {
+    .principles {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 5rem;
+    }
+
+    .principles__head {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+
+  .principles__head { display: grid; gap: 1.5rem; justify-items: start; }
+  .principles__head .eyebrow { margin-bottom: 0; }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1rem;
+    padding-block: 2rem;
+    border-top: 1px solid var(--line-light);
+  }
+
+  .principle:last-child { border-bottom: 1px solid var(--line-light); }
+
+  .principle__n {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--neon-deep);
+  }
+
+  .principle h3 { margin-bottom: 0.6rem; }
+
+  /* ---------- Projetos ---------- */
+  .head-aside { display: grid; gap: 1.25rem; justify-items: start; }
+
+  .cards-3 {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .cards-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1000px) {
+    .cards-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ---------- Metodologia (resumo) ---------- */
+  .method-teaser { border-top: 1px solid var(--line-dark); }
+
+  .steps {
+    display: grid;
+    gap: 2rem 1.5rem;
+    position: relative;
+  }
+
+  @media (min-width: 640px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1060px) {
+    .steps {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--blue), var(--neon), transparent);
+    }
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .step__dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid var(--neon);
+    background: var(--ink);
+    margin-bottom: 1rem;
+    box-shadow: 0 0 0 4px var(--ink);
+  }
+
+  .step__n {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--neon);
+  }
+
+  .step h3 { font-size: var(--step-1); }
+  .step p { font-size: 0.95rem; }
+
+  /* ---------- Para quem ---------- */
+  .audiences {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 860px) {
+    .audiences { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  }
+
+  .audience {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+  }
+
+  .audience__bar {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--neon-deep) 40%, transparent);
+    margin-bottom: 0.75rem;
+  }
+
+  .insights {
+    margin-top: var(--section);
+  }
+
+  .insights__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .insights__title { font-size: var(--step-3); }
+
+  .cards-2 {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 800px) {
+    .cards-2 { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

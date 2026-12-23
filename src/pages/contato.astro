@@ -1,0 +1,564 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { getServicos } from '../lib/format';
+import { site } from '../site.config';
+
+const servicos = await getServicos();
+
+const estagios = [
+  { value: 'ideia', label: 'Tenho uma ideia', hint: 'Ainda estou explorando o que é possível.' },
+  { value: 'definido', label: 'Sei o que preciso', hint: 'Tenho objetivos e requisitos razoavelmente claros.' },
+  { value: 'existente', label: 'Quero melhorar algo', hint: 'Já existe um site, sistema ou processo.' },
+];
+
+const prazos = ['Sem prazo definido', 'Até 1 mês', 'De 1 a 3 meses', 'Mais de 3 meses'];
+const orcamentos = ['Ainda não sei', 'Até R$ 3 mil', 'R$ 3 mil a R$ 10 mil', 'R$ 10 mil a R$ 30 mil', 'Acima de R$ 30 mil'];
+const origens = ['Google', 'Instagram', 'Indicação', 'LinkedIn', 'Outro'];
+
+const passos = [
+  { t: 'Lemos com atenção', d: 'Respondemos em até 2 dias úteis, normalmente antes.' },
+  { t: 'Conversamos', d: 'Uma reunião curta para entender o contexto e tirar dúvidas.' },
+  { t: 'Propomos um caminho', d: 'Escopo, etapas, prazos e valores, por escrito.' },
+];
+---
+
+<Base
+  title="Contato e orçamento"
+  description="Conte-nos sobre o seu projeto. Respondemos com perguntas, ideias e um caminho possível para a transformação digital do seu negócio."
+>
+  <PageHero
+    eyebrow="Contato e orçamento"
+    title="Vamos começar pela <em>conversa</em>."
+    lead="Quanto mais soubermos sobre o seu contexto, melhor será a nossa primeira resposta. Nenhuma pergunta é obrigatória além do essencial."
+    crumbs={[{ href: '/contato', label: 'Contato' }]}
+  />
+
+  <section class="section light" aria-label="Formulário de contato">
+    <div class="container contact">
+      <aside class="contact__aside">
+        <div class="channels">
+          <h2 class="aside-title">Prefere falar diretamente?</h2>
+          <ul role="list">
+            {
+              site.phones.map((p) => (
+                <li>
+                  <a href={p.whatsapp} target="_blank" rel="noopener" class="channel">
+                    <Icon name="whatsapp" />
+                    <span>
+                      <strong>WhatsApp</strong>
+                      {p.label}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href={`mailto:${site.email}`} class="channel">
+                <Icon name="mail" />
+                <span><strong>E-mail</strong>{site.email}</span>
+              </a>
+            </li>
+            <li>
+              <a href={site.social.instagram} target="_blank" rel="noopener" class="channel">
+                <Icon name="instagram" />
+                <span><strong>Instagram</strong>@metamorphose_webcompany</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="next-steps">
+          <h2 class="aside-title">O que acontece depois</h2>
+          <ol role="list">
+            {
+              passos.map((p, i) => (
+                <li>
+                  <span class="next-steps__n">{i + 1}</span>
+                  <span>
+                    <strong>{p.t}</strong>
+                    <span class="muted">{p.d}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </aside>
+
+      <form class="form" action={site.formEndpoint} method="post" data-contact-form>
+        <fieldset>
+          <legend><span>01</span> Sobre você</legend>
+          <div class="row-2">
+            <div class="field">
+              <label for="f-nome">Nome <span aria-hidden="true">*</span></label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="120" />
+              <p class="field__error" id="f-nome-err" hidden>Diga-nos o seu nome.</p>
+            </div>
+            <div class="field">
+              <label for="f-empresa">Empresa ou projeto</label>
+              <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="160" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="f-email">E-mail <span aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" />
+              <p class="field__error" id="f-email-err" hidden>Indique um e-mail válido.</p>
+            </div>
+            <div class="field">
+              <label for="f-tel">WhatsApp ou telefone</label>
+              <input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>02</span> O que você precisa</legend>
+          <p class="field__hint" id="servicos-hint">Selecione uma ou mais áreas. Se não souber, tudo bem.</p>
+          <div class="chips" aria-describedby="servicos-hint">
+            {
+              servicos.map((s) => (
+                <label class="chip">
+                  <input type="checkbox" name="servicos[]" value={s.data.title} data-service-id={s.id} />
+                  <span>{s.data.title}</span>
+                </label>
+              ))
+            }
+            <label class="chip">
+              <input type="checkbox" name="servicos[]" value="Ainda não sei" />
+              <span>Ainda não sei</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <span class="label" id="estagio-label">Em que ponto você está?</span>
+            <div class="cards" role="radiogroup" aria-labelledby="estagio-label">
+              {
+                estagios.map((e) => (
+                  <label class="card-opt">
+                    <input type="radio" name="estagio" value={e.label} />
+                    <span class="card-opt__box">
+                      <strong>{e.label}</strong>
+                      <span>{e.hint}</span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>03</span> O projeto</legend>
+          <div class="field">
+            <label for="f-msg">Conte-nos o desafio <span aria-hidden="true">*</span></label>
+            <p class="field__hint" id="f-msg-hint">
+              O que precisa mudar? Quem vai usar a solução? Como saberá que deu certo?
+            </p>
+            <textarea id="f-msg" name="mensagem" rows="6" required minlength="10" maxlength="5000" aria-describedby="f-msg-hint"
+            ></textarea>
+            <p class="field__error" id="f-msg-err" hidden>Escreva pelo menos uma frase sobre o projeto.</p>
+          </div>
+          <div class="row-3">
+            <div class="field">
+              <label for="f-prazo">Prazo</label>
+              <select id="f-prazo" name="prazo">
+                <option value="">Selecione</option>
+                {prazos.map((p) => <option>{p}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-orc">Investimento previsto</label>
+              <select id="f-orc" name="orcamento">
+                <option value="">Selecione</option>
+                {orcamentos.map((o) => <option>{o}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-origem">Como nos conheceu?</label>
+              <select id="f-origem" name="origem">
+                <option value="">Selecione</option>
+                {origens.map((o) => <option>{o}</option>)}
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Proteção contra spam: campo invisível e tempo mínimo de preenchimento -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-site">Não preencha este campo</label>
+          <input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="_ts" value="" data-ts />
+
+        <div class="form__footer">
+          <div class="field consent">
+            <label class="check">
+              <input type="checkbox" name="consentimento" value="sim" required id="f-consent" />
+              <span>
+                Concordo com o uso destes dados para responder ao meu contato, conforme a
+                <a href="/privacidade">Política de Privacidade</a>. <span aria-hidden="true">*</span>
+              </span>
+            </label>
+            <p class="field__error" id="f-consent-err" hidden>É preciso aceitar para podermos responder.</p>
+          </div>
+          <button type="submit" class="btn btn--primary" data-submit>
+            <span data-submit-label>Enviar mensagem</span>
+            <Icon name="arrow" />
+          </button>
+        </div>
+        <div class="form__status" role="status" aria-live="polite" tabindex="-1" data-status hidden></div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    form.noValidate = true; // com JS, a validação acessível abaixo substitui a nativa
+    const ts = form.querySelector<HTMLInputElement>('[data-ts]');
+    if (ts) ts.value = String(Date.now());
+
+    // Pré-seleciona o serviço vindo de /contato?servico=...
+    const pre = new URLSearchParams(location.search).get('servico');
+    if (pre) {
+      const box = form.querySelector<HTMLInputElement>(`[data-service-id="${CSS.escape(pre)}"]`);
+      if (box) box.checked = true;
+    }
+
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+
+    const checks: Array<[string, (el: HTMLInputElement | HTMLTextAreaElement) => boolean]> = [
+      ['f-nome', (el) => el.value.trim().length >= 2],
+      ['f-email', (el) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())],
+      ['f-msg', (el) => el.value.trim().length >= 10],
+      ['f-consent', (el) => (el as HTMLInputElement).checked],
+    ];
+
+    const validate = (only?: string) => {
+      let firstInvalid: HTMLElement | null = null;
+      for (const [id, ok] of checks) {
+        if (only && only !== id) continue;
+        const el = document.getElementById(id) as HTMLInputElement;
+        const err = document.getElementById(`${id}-err`);
+        const valid = ok(el);
+        el.setAttribute('aria-invalid', String(!valid));
+        if (err) {
+          err.hidden = valid;
+          const ids = new Set((el.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean));
+          if (valid) ids.delete(err.id);
+          else ids.add(err.id);
+          if (ids.size) el.setAttribute('aria-describedby', [...ids].join(' '));
+          else el.removeAttribute('aria-describedby');
+        }
+        if (!valid && !firstInvalid) firstInvalid = el;
+      }
+      return firstInvalid;
+    };
+
+    for (const [id] of checks) {
+      const el = document.getElementById(id);
+      el?.addEventListener('blur', () => el.getAttribute('aria-invalid') && validate(id));
+      el?.addEventListener('change', () => el.getAttribute('aria-invalid') === 'true' && validate(id));
+    }
+
+    const show = (type: 'ok' | 'error', html: string) => {
+      status.hidden = false;
+      status.dataset.type = type;
+      status.innerHTML = html;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const invalid = validate();
+      if (invalid) {
+        invalid.focus();
+        return;
+      }
+
+      submit.disabled = true;
+      submitLabel.textContent = 'Enviando…';
+      status.hidden = true;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Falha no envio');
+
+        form.reset();
+        show('ok', '<strong>Mensagem enviada.</strong> Obrigado! Responderemos em breve no e-mail indicado.');
+        // Evento de conversão para ferramentas de métricas que respeitam a privacidade
+        const w = window as unknown as { plausible?: (e: string) => void; umami?: { track: (e: string) => void } };
+        w.plausible?.('Contato enviado');
+        w.umami?.track('contato-enviado');
+      } catch (err) {
+        show(
+          'error',
+          `<strong>Não foi possível enviar.</strong> ${(err as Error).message}. Tente de novo ou fale conosco pelo <a href="https://wa.me/5554981132033" target="_blank" rel="noopener">WhatsApp</a>.`,
+        );
+      } finally {
+        submit.disabled = false;
+        submitLabel.textContent = 'Enviar mensagem';
+        if (!status.hidden) status.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 1000px) {
+    .contact { grid-template-columns: 0.75fr 1.25fr; gap: 4rem; }
+    .contact__aside { position: sticky; top: 7rem; align-self: start; }
+  }
+
+  .contact__aside { display: grid; gap: 2.5rem; }
+
+  .aside-title {
+    font-size: 0.8rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--neon-deep);
+    margin-bottom: 1rem;
+  }
+
+  .channels ul { display: grid; gap: 0.5rem; }
+
+  .channel {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    text-decoration: none;
+    word-break: break-word;
+    transition: border-color 200ms ease, transform 300ms var(--ease-out);
+  }
+
+  .channel:hover { border-color: var(--ink); transform: translateX(4px); }
+  .channel :global(svg) { flex: none; color: var(--neon-deep); }
+  .channel span { display: grid; font-size: 0.95rem; }
+  .channel strong { font-family: var(--font-display); font-size: 1.05rem; }
+
+  .next-steps ol { display: grid; gap: 1.1rem; }
+  .next-steps li { display: flex; gap: 1rem; }
+  .next-steps li > span:last-child { display: grid; font-size: 0.95rem; }
+
+  .next-steps__n {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--neon);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  /* ---------- Formulário ---------- */
+  .form {
+    display: grid;
+    gap: 2.25rem;
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    background: var(--paper-2);
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 30px 60px -40px rgb(5 11 35 / 0.35);
+  }
+
+  fieldset {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  legend {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+
+  legend span {
+    font-size: 0.95rem;
+    color: var(--neon-deep);
+  }
+
+  .row-2, .row-3 { display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .row-2 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 760px) { .row-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  .field { display: grid; gap: 0.45rem; align-content: start; }
+
+  .field > label, .label {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .field > label:not(.check) span { color: var(--neon-deep); }
+
+  .field__hint { font-size: 0.88rem; color: var(--muted-on-light); margin-top: -0.25rem; }
+
+  .field__error { font-size: 0.85rem; color: #c0262d; font-weight: 500; }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgb(10 20 51 / 0.2);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  }
+
+  textarea { resize: vertical; min-height: 9rem; line-height: 1.55; }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230a1433' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    padding-right: 2.5rem;
+  }
+
+  input:hover, select:hover, textarea:hover { border-color: rgb(10 20 51 / 0.4); }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: var(--paper-2);
+    box-shadow: 0 0 0 3px rgb(31 91 216 / 0.18);
+  }
+
+  [aria-invalid='true'] { border-color: #c0262d !important; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .chip { position: relative; cursor: pointer; }
+
+  .chip input, .card-opt input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .chip span {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border: 1px solid rgb(10 20 51 / 0.2);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    transition: all 200ms ease;
+  }
+
+  .chip:hover span { border-color: var(--ink); }
+
+  .chip input:checked + span {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--neon);
+  }
+
+  .chip input:focus-visible + span, .card-opt input:focus-visible + .card-opt__box {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .cards { display: grid; gap: 0.6rem; margin-top: 0.35rem; }
+  @media (min-width: 700px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+
+  .card-opt { position: relative; cursor: pointer; display: flex; }
+
+  .card-opt__box {
+    display: grid;
+    gap: 0.25rem;
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid rgb(10 20 51 / 0.2);
+    border-radius: var(--radius);
+    font-size: 0.88rem;
+    color: var(--muted-on-light);
+    transition: all 200ms ease;
+  }
+
+  .card-opt__box strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--ink); }
+  .card-opt:hover .card-opt__box { border-color: var(--ink); }
+
+  .card-opt input:checked + .card-opt__box {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+    background: linear-gradient(135deg, rgb(0 168 139 / 0.08), transparent);
+  }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .form__footer {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line-light);
+  }
+
+  @media (min-width: 760px) {
+    .form__footer { grid-template-columns: 1fr auto; align-items: center; }
+  }
+
+  .field > label.check { display: flex; gap: 0.75rem; font-size: 0.92rem; font-weight: 400; cursor: pointer; }
+
+  .check input {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.15rem;
+    accent-color: var(--ink);
+  }
+
+  .check a { color: var(--blue); }
+
+  .btn[disabled] { opacity: 0.6; cursor: progress; }
+
+  .form__status {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+  }
+
+  .form__status[data-type='ok'] { background: rgb(0 168 139 / 0.12); border: 1px solid var(--neon-deep); }
+  .form__status[data-type='error'] { background: rgb(192 38 45 / 0.08); border: 1px solid #c0262d; }
+  .form__status :global(a) { color: var(--blue); }
+</style>

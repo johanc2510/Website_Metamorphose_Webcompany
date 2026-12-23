@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../site.config';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Qual é a próxima <em>transformação</em> do seu negócio?',
+  text = 'Conte-nos o que precisa mudar. Respondemos com perguntas, ideias e um caminho possível, sem compromisso.',
+} = Astro.props;
+---
+
+<section class="cta">
+  <div class="cta__lines" aria-hidden="true">
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="none">
+      <path d="M0 320H260l60-60h220l40-40h620" />
+      <path d="M0 360H180l50-50h380l30-30h560" />
+      <path d="M1200 60H900l-50 50H560l-40 40H0" />
+      <circle cx="580" cy="220" r="4" />
+      <circle cx="850" cy="110" r="4" />
+    </svg>
+  </div>
+  <div class="container cta__inner" data-reveal>
+    <h2 set:html={title} />
+    <p class="lead muted">{text}</p>
+    <div class="btn-row">
+      <a href="/contato" class="btn btn--primary">Iniciar um projeto <Icon name="arrow" /></a>
+      <a href={site.phones[0].whatsapp} class="btn btn--ghost" target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--section);
+    background:
+      radial-gradient(ellipse 60% 80% at 85% 20%, rgb(0 255 211 / 0.12), transparent 60%),
+      radial-gradient(ellipse 50% 70% at 10% 90%, rgb(31 91 216 / 0.18), transparent 60%),
+      var(--ink-2);
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .cta__lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+  }
+
+  .cta__lines svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgb(0 255 211 / 0.25);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .cta__lines circle { fill: var(--neon); stroke: none; }
+
+  .cta__inner {
+    position: relative;
+    display: grid;
+    gap: 1.75rem;
+    justify-items: start;
+  }
+
+  h2 {
+    max-width: 18ch;
+  }
+
+  h2 :global(em) {
+    font-style: normal;
+    color: var(--neon);
+  }
+</style>
